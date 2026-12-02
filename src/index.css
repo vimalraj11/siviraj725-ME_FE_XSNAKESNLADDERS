@@ -1,0 +1,263 @@
+:root {
+  --primary: #2aa7ff;
+  --primary-dark: #0c8ce6;
+  --primary-soft: #e8f5ff;
+  --ink: #102851;
+  --text: #414146;
+  --muted: #787887;
+  --line: #e3e8ef;
+  --bg: #f5f9ff;
+  --card: #ffffff;
+  --success: #00a500;
+  --danger: #e03131;
+  --p1: #0c8ce6;
+  --p2: #e8590c;
+  --radius: 15px;
+  --shadow: 0 6px 30px rgba(16, 40, 81, 0.08);
+  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.title {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  background: #fff;
+}
+
+.btn-outline:hover {
+  background: var(--primary-soft);
+}
+
+.btn:disabled {
+  background: #b8c2cc;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Players and turn */
+.players {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.player {
+  padding: 10px 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.player-p1 {
+  color: var(--p1);
+}
+
+.player-p2 {
+  color: var(--p2);
+}
+
+.player.active {
+  border-color: currentColor;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.last-move {
+  min-height: 20px;
+}
+
+.result {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #ebf9eb;
+  border: 1px solid #b7e4b7;
+  font-weight: 600;
+}
+
+.result-win {
+  color: var(--success);
+}
+
+.result-lose {
+  color: var(--danger);
+}
+
+/* Board */
+.board {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.square {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 11px;
+}
+
+.square:nth-child(odd) {
+  background: var(--bg);
+}
+
+.square-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  color: var(--muted);
+}
+
+.square-ladder {
+  background: #ebf9eb !important;
+}
+
+.square-snake {
+  background: #fff3f3 !important;
+}
+
+.square-jump {
+  font-weight: 600;
+}
+
+.square-ladder .square-jump {
+  color: var(--success);
+}
+
+.square-snake .square-jump {
+  color: var(--danger);
+}
+
+.tokens {
+  display: flex;
+  gap: 2px;
+}
+
+.token {
+  padding: 1px 4px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.token-p1 {
+  background: var(--p1);
+}
+
+.token-p2 {
+  background: var(--p2);
+}
+
+@media (max-width: 420px) {
+  .square {
+    font-size: 9px;
+  }
+
+  .token {
+    font-size: 8px;
+    padding: 0 2px;
+  }
+}
